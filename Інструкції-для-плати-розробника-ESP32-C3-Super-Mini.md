@@ -31,7 +31,7 @@
 <img width="700" src="https://github.com/user-attachments/assets/28cac124-09d9-4295-87a7-7a6d82ec676b" />
 </p>
 
-## Збірка ПЗ та прошивка ESP32-C3 Super Mini у VSCode на Windows 10
+## Збірка ПЗ та прошивка у VSCode
 
 ### Підготовка
 
@@ -42,7 +42,39 @@
    <br/><img width="500" src="https://github.com/user-attachments/assets/c1d6fb31-8431-4548-b718-b5a32084abd0"/>&nbsp;<img width="500" src="https://github.com/user-attachments/assets/5fea76f7-d55d-4324-b848-989dd90e7687" /><br/>
 1. У папці з кодом клацніть правою кнопкою миші по вільному місцю, і в контекстному меню оберіть пункт "Open with Code"
    <br/><img width="610" alt="Open with Code" src="https://github.com/user-attachments/assets/b98c2573-7fc4-4d96-8099-db5812fb27ad"/><br/>
+1. Після відкриття проекту PlatformIO автоматично сконфігурує проект, і далі можна вносити зміни в конфігурацію під себе.
+1. Відкрийте файл ``src/defconfig.hpp`` та відредагуйте його, вказавши свій ключ для Світлобота та параметри підключення до WiFi. Див. приклад нижче.
+        
+        #pragma once
+        #include "config.hpp"
 
+        #ifndef SB_SVITLOBOT_API
+            #define SB_SVITLOBOT_API "https://api.svitlobot.in.ua/channelPing?channel_key="
+        #endif
+
+        #if 1
+            #define SB_SVITLOBOT_KEY "<ВАШ КЛЮЧ СВІТЛОБОТА>" 
+        #endif
+
+        // When WiFi credentials are hardcoded, the device will not enter SmartConfig mode
+        #if 1
+            #define SB_WIFI_SSID "<НАЗВА МЕРЕЖІ WiFi 2G>"    // put your ssid here
+            #define SB_WIFI_PWD "<ПАРОЛЬ МЕРЕЖІ>"      // put your password here
+        #endif
+
+        #ifndef LED_PIN
+            // Valid for ESP32-C3 Super Mini Board, adjust if needed
+            #define LED_PIN GPIO_NUM_8
+        #endif
+
+### Прошивка
+
+1. Натисніть кнопку BOOT на платі (вона знаходиться праворуч), та, утримуючи її натиснутою, підключить USB Type-C кабель до плати і до ПК.
+   > Одною з поширених проблем прошивки таких плат є неякісний кабель, який призначений тільки для зарядки. Переконайтеся, що ваш  кабель підходить для передачі даних: наприклад, спробуйте підключити Андроід смартфон до ПК, та передати файл з ПК на телефон.
+1. Після підключення плати до ПК, у Windows стане доступним новий пристрій - COM порт, через який і буде відбуватися прошивка. Важливо запам'ятати номер COM порта, наприклад COM9. Це знадобиться далі у VSCode. Кнопку BOOT можна відпустити, тепер плата очікує прошивки.
+
+   <img width="700" src="https://github.com/user-attachments/assets/28cac124-09d9-4295-87a7-7a6d82ec676b" />
+1. Повертаємось у VSCode. У нижній панелі оберіть COM порт плати.
 
 
 
