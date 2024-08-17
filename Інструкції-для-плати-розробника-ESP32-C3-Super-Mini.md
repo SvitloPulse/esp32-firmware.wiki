@@ -1,5 +1,6 @@
 <p align="center">
-<img width="300" alt="Плата ESP32-C3 Super Mini" src="https://github.com/user-attachments/assets/1cb3b06c-b1b7-41f5-ad9b-fbec6a77eded" />
+<img width="300" alt="Плата ESP32-C3 Super Mini" src="https://github.com/user-attachments/assets/1cb3b06c-b1b7-41f5-ad9b-fbec6a77eded" /><br/>
+<img width="500" src="https://github.com/user-attachments/assets/37c22f1b-8482-4fce-9f63-45fc56cb1739"/>
 <br/>
 <em>Фото плати з AliExpress</em>
 </p>
@@ -72,9 +73,16 @@
 1. Натисніть кнопку BOOT на платі (вона знаходиться праворуч), та, утримуючи її натиснутою, підключить USB Type-C кабель до плати і до ПК.
    > Одною з поширених проблем прошивки таких плат є неякісний кабель, який призначений тільки для зарядки. Переконайтеся, що ваш  кабель підходить для передачі даних: наприклад, спробуйте підключити Андроід смартфон до ПК, та передати файл з ПК на телефон.
 1. Після підключення плати до ПК, у Windows стане доступним новий пристрій - COM порт, через який і буде відбуватися прошивка. Важливо запам'ятати номер COM порта, наприклад COM9. Це знадобиться далі у VSCode. Кнопку BOOT можна відпустити, тепер плата очікує прошивки.
-
    <img width="700" src="https://github.com/user-attachments/assets/28cac124-09d9-4295-87a7-7a6d82ec676b" />
-1. Повертаємось у VSCode. У нижній панелі оберіть COM порт плати.
+1. Повертаємось у VSCode. У панелі знизу оберіть COM порт плати. Список доступник COM портів з'явиться вгорі вікна.
+   <img width="761" alt="image" src="https://github.com/user-attachments/assets/336cb5bb-fae9-460b-97e0-52b9553b3d57">
+   <img width="687" alt="image" src="https://github.com/user-attachments/assets/0c267b66-0fc2-4da3-b678-a42daa5e026b">
+1. Далі, запускаємо збірку та прошивку одним з цих способів:
+   <br /><img width="568" alt="image" src="https://github.com/user-attachments/assets/966ff4cb-5241-4ddf-8573-74734838b134">   
+   <img width="559" alt="image" src="https://github.com/user-attachments/assets/2d58745e-b89e-4be5-8468-29a36cc40d8e">
+1. Процес збірки та прошивки може зайняти деякий час. Після закінчення, термінал в VSCode повинен виглядати якось так:
+   <img width="797" alt="image" src="https://github.com/user-attachments/assets/da832ac5-e906-4c81-95d6-a127a75a00e1">
+1. Одразу по закінченню прошивки плата швидко блимне 5 разів синім світлодіодом. Після успішної відправки пінгу через 1 хвилину увімкнеться синій світлодіод.
 
 
 
