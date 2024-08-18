@@ -90,7 +90,7 @@
    > Одною з поширених проблем прошивки таких плат є неякісний кабель, який призначений тільки для зарядки. Переконайтеся, що ваш кабель підходить для передачі даних: наприклад, спробуйте підключити Андроід смартфон до ПК, та передати файл з ПК на телефон.
 1. Після підключення плати до ПК, у Windows стане доступним новий пристрій - COM порт, через який і буде відбуватися прошивка. Важливо запам'ятати номер COM порта, наприклад COM9. Це знадобиться далі у ESPHome Web. Кнопку BOOT можна відпустити, тепер плата очікує прошивки.
    <img width="700" src="https://github.com/user-attachments/assets/28cac124-09d9-4295-87a7-7a6d82ec676b" />
-1. Завантажте на ПК [останній реліз прошивки Svitlo Pulse](https://github.com/svitlopulse/esp32-firmware/releases/latest/download/esp32c3-firmware-merged.zip)
+1. Завантажте на ПК [останній реліз прошивки Svitlo Pulse](https://github.com/svitlopulse/esp32-firmware/releases/latest/download/esp32c3-firmware-merged.bin)
 1. Відкрийте [ESPHome Web](https://web.esphome.io/) у браузері
 1. Натисніть кнопку "Connect"
    <br><img width="739" alt="image" src="https://github.com/user-attachments/assets/0a6aad40-d392-4845-91fe-a6ba506aed0d">
