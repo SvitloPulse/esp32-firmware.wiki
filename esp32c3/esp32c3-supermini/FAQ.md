@@ -41,13 +41,13 @@
 Пристрій не зміг підключитися до WiFi мережі. Спробуйте наступне:
 
 * WiFi мережа повинна бути стандарту 2.5 ГГц, мережі стандарту 5 ГГц не підтримуються пристроєм. Перепрошийте і переналаштуйте його на мережу 2.5 ГГц, використовуючи одну з наступних інструкцій:
-    * [Прошивка та налаштування через SvitloPulse Web інсталятор](./esp32c3/esp32c3-supermini/SvitloPulseWeb.md)
-    * [Налаштування за допомогою мобільного застосунку SvitloPulse](./esp32c3/esp32c3-supermini/SvitloPulseConfigApp.md)
+    * [Прошивка та налаштування через SvitloPulse Web інсталятор](./esp32c3/esp32c3-supermini/SvitloPulseWeb)
+    * [Налаштування за допомогою мобільного застосунку SvitloPulse](./esp32c3/esp32c3-supermini/SvitloPulseConfigApp)
 * Перевірте, що WiFi мережа доступна та інші пристрої можуть до неї підключитися.
 * Перезавантажте пристрій, натиснувши кнопку RESET
 * Введіть назву мережі та пароль повторно під час прошивки або налаштування. Перевірте, що Ви вводите дані без помилок. Скористайтеся однією з інструкцій:
-    * [Прошивка та налаштування через SvitloPulse Web інсталятор](./esp32c3/esp32c3-supermini/SvitloPulseWeb.md)
-    * [Налаштування за допомогою мобільного застосунку SvitloPulse](./esp32c3/esp32c3-supermini/SvitloPulseConfigApp.md)
+    * [Прошивка та налаштування через SvitloPulse Web інсталятор](./esp32c3/esp32c3-supermini/SvitloPulseWeb)
+    * [Налаштування за допомогою мобільного застосунку SvitloPulse](./esp32c3/esp32c3-supermini/SvitloPulseConfigApp)
 
 
 ### Синій індикатор горів, потім згас на секунду або більше, а потім знов увімкнувся. Це нормально?
@@ -60,6 +60,6 @@
 
 Ви можете перепрошити пристрій знову, вказавши нові налаштування. Варіанти, як можна перепрошити і налаштувати пристрій:
 
-* **Рекомендовано**: [Прошивка та налаштування через SvitloPulse Web інсталятор](./esp32c3/esp32c3-supermini/SvitloPulseWeb.md)
-* [Прошивка через ESPHome Web](./esp32c3/esp32c3-supermini/ESPHomeWeb.md)
-   * [Налаштування за допомогою мобільного застосунку SvitloPulse](./esp32c3/esp32c3-supermini/SvitloPulseConfigApp.md)
+* **Рекомендовано**: [Прошивка та налаштування через SvitloPulse Web інсталятор](./esp32c3/esp32c3-supermini/SvitloPulseWeb)
+* [Прошивка через ESPHome Web](./esp32c3/esp32c3-supermini/ESPHomeWeb)
+   * [Налаштування за допомогою мобільного застосунку SvitloPulse](./esp32c3/esp32c3-supermini/SvitloPulseConfigApp)
