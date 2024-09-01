@@ -1,0 +1,51 @@
+## Збірка та прошивка у VSCode
+
+### Підготовка
+
+1. Встановіть середовище розробки [Visual Studio Code](https://code.visualstudio.com/download)
+1. Встановіть розширення [PlatformIO для Visual Studio Code](https://platformio.org/platformio-ide)
+   <br/><img width="500" src="https://github.com/user-attachments/assets/cdc6c1ec-5c09-4a09-aee5-a984f450dbb6" /><br/>
+1. Завантажте [архів з кодом прошивки за посиланням](https://github.com/SvitloPulse/esp32-firmware/archive/refs/heads/master.zip) на свій ПК, та розпакуйте його в окрему директорію
+   <br/><img width="500" src="https://github.com/user-attachments/assets/c1d6fb31-8431-4548-b718-b5a32084abd0"/>&nbsp;<img width="500" src="https://github.com/user-attachments/assets/5fea76f7-d55d-4324-b848-989dd90e7687" /><br/>
+1. У папці з кодом клацніть правою кнопкою миші по вільному місцю, і в контекстному меню оберіть пункт "Open with Code"
+   <br/><img width="610" alt="Open with Code" src="https://github.com/user-attachments/assets/b98c2573-7fc4-4d96-8099-db5812fb27ad"/><br/>
+1. Після відкриття проекту PlatformIO автоматично сконфігурує проект, і далі можна вносити зміни в конфігурацію під себе.
+1. Відкрийте файл ``src/defconfig.hpp`` та відредагуйте його, вказавши свій ключ для Світлобота та параметри підключення до WiFi. Див. приклад нижче.
+        
+        #pragma once
+        #include "config.hpp"
+
+        #ifndef SB_SVITLOBOT_API
+            #define SB_SVITLOBOT_API "https://api.svitlobot.in.ua/channelPing?channel_key="
+        #endif
+
+        #if 1
+            #define SB_SVITLOBOT_KEY "<ВАШ КЛЮЧ СВІТЛОБОТА>" 
+        #endif
+
+        // When WiFi credentials are hardcoded, the device will not enter SmartConfig mode
+        #if 1
+            #define SB_WIFI_SSID "<НАЗВА МЕРЕЖІ WiFi 2G>"    // put your ssid here
+            #define SB_WIFI_PWD "<ПАРОЛЬ МЕРЕЖІ>"      // put your password here
+        #endif
+
+        #ifndef LED_PIN
+            // Valid for ESP32-C3 Super Mini Board, adjust if needed
+            #define LED_PIN GPIO_NUM_8
+        #endif
+
+### Прошивка
+
+1. Натисніть кнопку BOOT на платі (вона знаходиться ліворуч, якщо розвернути плату як на зображенні), та, утримуючи її натиснутою, підключить USB Type-C кабель до плати і до ПК.
+   > Одною з поширених проблем прошивки таких плат є неякісний кабель, який призначений тільки для зарядки. Переконайтеся, що ваш  кабель підходить для передачі даних: наприклад, спробуйте підключити Андроід смартфон до ПК, та передати файл з ПК на телефон.
+1. Після підключення плати до ПК, у Windows стане доступним новий пристрій - COM порт, через який і буде відбуватися прошивка. Важливо запам'ятати номер COM порта, наприклад COM9. Це знадобиться далі у VSCode. Кнопку BOOT можна відпустити, тепер плата очікує прошивки.
+   <img width="700" src="https://github.com/user-attachments/assets/28cac124-09d9-4295-87a7-7a6d82ec676b" />
+1. Повертаємось у VSCode. У панелі знизу оберіть COM порт плати. Список доступник COM портів з'явиться вгорі вікна.
+   <img width="761" alt="image" src="https://github.com/user-attachments/assets/336cb5bb-fae9-460b-97e0-52b9553b3d57">
+   <img width="687" alt="image" src="https://github.com/user-attachments/assets/0c267b66-0fc2-4da3-b678-a42daa5e026b">
+1. Далі, запускаємо збірку та прошивку одним з цих способів:
+   <br /><img width="568" alt="image" src="https://github.com/user-attachments/assets/966ff4cb-5241-4ddf-8573-74734838b134">   
+   <img width="559" alt="image" src="https://github.com/user-attachments/assets/2d58745e-b89e-4be5-8468-29a36cc40d8e">
+1. Процес збірки та прошивки може зайняти деякий час. Після закінчення, термінал в VSCode повинен виглядати якось так:
+   <img width="797" alt="image" src="https://github.com/user-attachments/assets/da832ac5-e906-4c81-95d6-a127a75a00e1">
+1. Одразу по закінченню прошивки плата швидко блимне 5 разів синім світлодіодом. Після успішної відправки пінгу через 1 хвилину увімкнеться синій світлодіод.
